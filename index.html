@@ -148,7 +148,9 @@ body{
     display:flex;
     align-items:flex-start;
 }
-
+.pedicure-title{
+    min-height:140px !important;
+}
 .content p{
     height:110px;
     overflow:hidden;
@@ -707,14 +709,22 @@ function createCard(service){
 
         <div class="swiper-slide">
 
-            <div class="service-card">
+            <div class="service-card ${service.category === 'pedicure' ? 'pedicure-card' : ''}">
 
                 <img src="${service.image}"
                      loading="lazy">
 
                 <div class="content">
 
-                    <h3>${service.name}</h3>
+                    <h3 class="${
+                        service.name.includes("Pedicure") ||
+                        service.name.includes("Cucumber") ||
+                        service.name.includes("Watermelon")
+                            ? "pedicure-title"
+                            : ""
+                    }">
+                        ${service.name}
+                    </h3>
 
                     <p>${service.description}</p>
 
